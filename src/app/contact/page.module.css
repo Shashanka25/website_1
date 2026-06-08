@@ -1,0 +1,197 @@
+.contact {
+  padding: 8rem var(--margin-mobile) 6rem;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .contact {
+    padding: 8rem var(--margin-desktop) 6rem;
+  }
+}
+
+.header {
+  margin-bottom: 4rem;
+}
+@media (min-width: 768px) {
+  .header {
+    margin-bottom: 6rem;
+  }
+}
+
+.headerTitle {
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.headerDesc {
+  color: var(--on-surface-variant);
+  max-width: 42rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.formSection {
+  grid-column: span 1;
+}
+@media (min-width: 1024px) {
+  .formSection {
+    grid-column: span 7;
+    padding-right: 3rem;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .formRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.inputGroup {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--on-surface-variant);
+}
+
+.inputMinimal {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(116, 120, 120, 0.3);
+  color: var(--primary);
+  padding: 0.5rem 0;
+  transition: border-color 0.3s;
+}
+.inputMinimal:focus {
+  outline: none;
+  border-bottom-color: var(--primary);
+  box-shadow: none;
+}
+.inputMinimal::placeholder {
+  color: var(--outline-variant);
+}
+
+.selectMinimal {
+  appearance: none;
+  border-radius: 0;
+}
+
+.selectIcon {
+  pointer-events: none;
+  position: absolute;
+  inset-y: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 1.5rem;
+  color: var(--on-surface-variant);
+}
+
+.textareaMinimal {
+  resize: none;
+  height: 6rem;
+}
+
+.submitBtn {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  padding: 1rem 2rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.submitBtn:hover {
+  background-color: var(--surface-tint);
+}
+
+.infoSection {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+@media (min-width: 1024px) {
+  .infoSection {
+    grid-column: span 5;
+    margin-top: 0;
+  }
+}
+
+.ghostBorder {
+  border: 1px solid rgba(27, 28, 28, 0.1);
+}
+
+.contactDetails {
+  padding: 2rem;
+  background-color: var(--surface-container-lowest);
+}
+
+.detailsTitle {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.detailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detailLabel {
+  color: var(--on-surface-variant);
+  margin-bottom: 0.5rem;
+}
+
+.detailValue {
+  color: var(--primary);
+}
+
+.mapWrapper {
+  position: relative;
+  width: 100%;
+  height: 16rem;
+  background-color: var(--surface-container-highest);
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.mapImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+}
+
+.mapOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.5), transparent);
+}

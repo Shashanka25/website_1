@@ -1,142 +1,456 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  align-items: flex-end;
+  padding-bottom: 8rem;
+  padding-top: 8rem;
+  padding-left: var(--margin-mobile);
+  padding-right: var(--margin-mobile);
+  overflow: hidden;
 }
 
-.main {
-  display: flex;
-  flex: 1;
+@media (min-width: 768px) {
+  .hero {
+    padding-left: var(--margin-desktop);
+    padding-right: var(--margin-desktop);
+  }
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImg {
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  height: 100%;
+  object-fit: cover;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2), transparent);
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
+.heroContent {
+  position: relative;
+  z-index: 10;
+  max-width: var(--container-max);
+  margin: 0 auto;
   width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  color: var(--on-primary);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
 }
 
-.ctas a {
+@media (min-width: 768px) {
+  .heroContent {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.heroText {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+  .heroText {
+    grid-column: span 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroText {
+    grid-column: span 6;
+  }
+}
+
+.heroTitle {
+  margin-bottom: 1.5rem;
+}
+
+.heroDesc {
+  max-width: 28rem;
+  margin-bottom: 2.5rem;
+  color: rgba(242, 240, 240, 0.9);
+}
+
+.heroBtn {
+  padding: 1rem 2rem;
+  background-color: var(--on-primary);
+  color: var(--primary);
+  transition: background-color 0.3s ease;
+  display: inline-flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
+  gap: 0.5rem;
   width: fit-content;
-  font-weight: 500;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.heroBtn:hover {
+  background-color: var(--surface-variant);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.heroBtnIcon {
+  transition: transform 0.3s ease;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.heroBtn:hover .heroBtnIcon {
+  transform: translateX(0.25rem);
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+/* Philosophy */
+.philosophy {
+  padding: 8rem var(--margin-mobile);
+  background-color: var(--surface);
+}
 
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+@media (min-width: 768px) {
+  .philosophy {
+    padding: 12rem var(--margin-desktop);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+.philGrid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .philGrid {
+    grid-template-columns: repeat(12, 1fr);
   }
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+.philText {
+  margin-bottom: 4rem;
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+@media (min-width: 768px) {
+  .philText {
+    grid-column: 2 / span 5;
+    margin-bottom: 0;
   }
+}
+
+.philTag {
+  color: var(--outline);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.philTitle {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.philDesc {
+  color: var(--on-surface-variant);
+  margin-bottom: 1.5rem;
+}
+
+.philDesc2 {
+  color: var(--on-surface-variant);
+  margin-bottom: 2.5rem;
+}
+
+.philLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.philLink:hover {
+  color: var(--outline);
+  border-color: var(--outline);
+}
+
+.philImgContainer {
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .philImgContainer {
+    grid-column: 8 / span 5;
+  }
+}
+
+.philImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.philImgContainer:hover .philImg {
+  transform: scale(1.05);
+}
+
+/* Portfolio */
+.portfolio {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+  background-color: var(--surface-container-lowest);
+  border-top: 1px solid rgba(116, 120, 120, 0.1);
+}
+
+.portHeader {
+  padding: 0 var(--margin-mobile);
+  max-width: var(--container-max);
+  margin: 0 auto 4rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+@media (min-width: 768px) {
+  .portHeader {
+    padding: 0 var(--margin-desktop);
+  }
+}
+
+.portTag {
+  color: var(--outline);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.portTitle {
+  color: var(--primary);
+}
+
+.portViewAll {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--outline);
+  transition: border-color 0.3s ease;
+}
+
+.portViewAll:hover {
+  border-color: var(--primary);
+}
+
+@media (min-width: 768px) {
+  .portViewAll {
+    display: inline-flex;
+  }
+}
+
+.portGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+  padding: 0 var(--margin-mobile);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .portGrid {
+    grid-template-columns: repeat(12, 1fr);
+    padding: 0 var(--margin-desktop);
+  }
+}
+
+.projItem {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 600px;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .projItem {
+    margin-bottom: 0;
+  }
+}
+
+.proj1 { grid-column: span 8; }
+.proj2 { grid-column: span 4; }
+.proj3 { grid-column: span 5; margin-top: 2rem; }
+.proj4 { grid-column: span 7; margin-top: 2rem; }
+
+.projImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease-in-out;
+}
+
+.projItem:hover .projImg {
+  transform: scale(1.05);
+}
+
+.projOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  transition: background-color 0.5s ease;
+}
+
+.projItem:hover .projOverlay {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.projText {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  right: 2rem;
+  color: var(--on-primary);
+  transform: translateY(1rem);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.projItem:hover .projText {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.projTitle {
+  margin-bottom: 0.5rem;
+}
+
+/* Testimonials */
+.testi {
+  padding: 8rem var(--margin-mobile);
+  background-color: var(--surface);
+  border-top: 1px solid rgba(116, 120, 120, 0.1);
+}
+
+@media (min-width: 768px) {
+  .testi {
+    padding: 8rem var(--margin-desktop);
+  }
+}
+
+.testiInner {
+  max-width: 56rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testiIcon {
+  font-size: 2.25rem;
+  color: var(--outline);
+  margin-bottom: 2rem;
+}
+
+.testiQuote {
+  color: var(--primary);
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+.testiAuthor {
+  color: var(--primary);
+}
+
+.testiRole {
+  color: var(--on-surface-variant);
+  margin-top: 0.25rem;
+}
+
+/* CTA */
+.cta {
+  padding: 8rem var(--margin-mobile);
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+@media (min-width: 768px) {
+  .cta {
+    padding: 8rem var(--margin-desktop);
+  }
+}
+
+.ctaGrid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .ctaGrid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.ctaText {
+  grid-column: span 1;
+}
+
+@media (min-width: 768px) {
+  .ctaText {
+    grid-column: span 8;
+  }
+}
+
+.ctaTitle {
+  margin-bottom: 1.5rem;
+}
+
+.ctaDesc {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ctaAction {
+  grid-column: span 1;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .ctaAction {
+    grid-column: span 4;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+}
+
+.ctaBtn {
+  padding: 1rem 2rem;
+  border: 1px solid var(--on-primary);
+  color: var(--on-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ctaBtn:hover {
+  background-color: var(--on-primary);
+  color: var(--primary);
+}
+
+.ctaBtnIcon {
+  transition: transform 0.3s ease;
+}
+
+.ctaBtn:hover .ctaBtnIcon {
+  transform: translateX(0.25rem);
 }

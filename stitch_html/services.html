@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services - Lumina Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Metrophobic&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#747878",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-highest": "#e4e2e2",
+                    "error": "#ba1a1a",
+                    "surface": "#fbf9f9",
+                    "inverse-on-surface": "#f2f0f0",
+                    "inverse-primary": "#c8c6c5",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#c7c6c4",
+                    "tertiary-fixed": "#ffddb6",
+                    "tertiary": "#000000",
+                    "outline-variant": "#c4c7c7",
+                    "secondary": "#5e5f5d",
+                    "tertiary-fixed-dim": "#e2c19b",
+                    "on-tertiary-fixed-variant": "#594325",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#444748",
+                    "primary": "#000000",
+                    "secondary-fixed": "#e3e2e0",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#626361",
+                    "on-primary-fixed": "#1c1b1b",
+                    "surface-bright": "#fbf9f9",
+                    "surface-container-low": "#f5f3f3",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "surface-dim": "#dbdad9",
+                    "on-background": "#1b1c1c",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#e0e0dd",
+                    "surface-container": "#efeded",
+                    "tertiary-container": "#291801",
+                    "inverse-surface": "#303031",
+                    "surface-container-high": "#e9e8e7",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed": "#291801",
+                    "on-primary-container": "#858383",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary-container": "#9b7f5d",
+                    "surface-variant": "#e4e2e2",
+                    "primary-container": "#1c1b1b",
+                    "background": "#fbf9f9",
+                    "on-secondary-fixed": "#1a1c1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#464745"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "24px",
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Playfair Display"
+                    ],
+                    "label-sm": [
+                            "Metrophobic"
+                    ],
+                    "body-md": [
+                            "Metrophobic"
+                    ],
+                    "headline-lg-mobile": [
+                            "Playfair Display"
+                    ],
+                    "headline-lg": [
+                            "Playfair Display"
+                    ],
+                    "display-lg": [
+                            "Playfair Display"
+                    ],
+                    "body-lg": [
+                            "Metrophobic"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "64px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .ghost-border {
+            border: 1px solid theme('colors.outline');
+            opacity: 0.15;
+        }
+        
+        .input-minimal {
+            border-bottom: 1px solid theme('colors.outline');
+            background: transparent;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .input-minimal:focus {
+            outline: none;
+            border-bottom: 1px solid theme('colors.primary');
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pt-20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-primary/90 backdrop-blur-md border-b border-outline/10 dark:border-outline-variant/10">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-on-primary">
+                Lumina Architecture
+            </div>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-on-primary transition-colors hover:opacity-80 transition-opacity duration-300 scale-95 duration-200 ease-in-out" href="#">Portfolio</a>
+<a class="font-label-sm text-label-sm text-primary dark:text-tertiary-fixed border-b border-primary dark:border-tertiary-fixed pb-1 hover:opacity-80 transition-opacity duration-300 scale-95 duration-200 ease-in-out" href="#">Services</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-on-primary transition-colors hover:opacity-80 transition-opacity duration-300 scale-95 duration-200 ease-in-out" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-on-primary transition-colors hover:opacity-80 transition-opacity duration-300 scale-95 duration-200 ease-in-out" href="#">Contact</a>
+</div>
+<button class="hidden md:block bg-primary text-on-primary px-6 py-3 font-label-sm text-label-sm uppercase tracking-widest hover:bg-surface-tint transition-colors duration-300">
+                Book Consultation
+            </button>
+<!-- Mobile Menu Toggle (Minimal) -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow">
+<!-- Hero Header -->
+<section class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 md:col-start-3 text-center">
+<h1 class="font-display-lg text-display-lg text-primary mb-8">Bespoke Design Solutions</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                        We approach each project as a unique spatial challenge, blending rigorous architectural principles with a deep understanding of human experience. Our services are tailored to discerning clients who demand structural integrity and quiet luxury.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Service 1: Residential Architecture -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-outline/10">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 order-2 md:order-1 mt-12 md:mt-0 pr-0 md:pr-12">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4 block">01</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Residential Architecture</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        Creating sanctuaries of calm and permanence. Our residential work focuses on establishing a profound connection between the dwelling, its inhabitants, and the surrounding environment. We utilize natural light as a primary building material, sculpting spaces that evolve beautifully throughout the day.
+                    </p>
+<a class="inline-flex items-center space-x-2 font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-surface-tint transition-colors" href="#">
+<span>Explore Residential</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="md:col-span-7 order-1 md:order-2 h-[600px] w-full relative">
+<img alt="Modern minimalist home exterior" class="w-full h-full object-cover filter grayscale-[20%]" data-alt="A striking exterior view of a high-end minimalist residential home. The architecture features clean, rigorous geometric lines and large expanses of floor-to-ceiling glass. The setting is serene, bathed in soft, natural sunlight that casts dramatic, precise shadows across the concrete and warm timber facade. The overall aesthetic is one of quiet luxury, structural integrity, and modern editorial elegance, reflecting a sophisticated architectural portfolio style." src="https://lh3.googleusercontent.com/aida/AP1WRLsE1nyg072ckapX0AwxDub305PzbT3adrtCYxQPJXho9Wqpi9an3OQU1nGGABkr5IqgArt4swjR-5g8KxuLo40bLYl0sJ0S7erLyTRz7fwi6EQHzvo1Sj1jikyM3wLtqqIU2WKjtb4NY6XFuVOFz_vpn9zazdEFdOB8vmRDBqr3xYfoM4azXpRYCZtihbV0mghwLj0ka2F2T14Z9TA_50hYmWqikdjU9Qe3tbYVYCbM-Yc7lE7l_xJzgw"/>
+</div>
+</div>
+</section>
+<!-- Service 2: Commercial Design -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 h-[600px] w-full relative">
+<img alt="Modern commercial office interior" class="w-full h-full object-cover filter grayscale-[20%]" data-alt="A pristine, high-end commercial interior space designed with meticulous architectural rigor. The environment features a vast, open-plan layout with exposed concrete structural beams, expansive windows letting in cool, diffused daylight, and minimalist, sculptural furniture. The color palette is strictly neutral, focusing on pristine whites, deep charcoal blacks, and subtle tonal grays. The mood is highly professional, calm, and evocative of modern, luxurious corporate design." src="https://lh3.googleusercontent.com/aida/AP1WRLsXpnvBqAbtA8TmxY6SZCrk-qKPFWfXkJ8PIPA_fjxvoFLhxALzBLuArNXtErp_vxKjhzvP76C-PzNZFXc0YJ5kdeHdGbNPzgQdN6HkrMUrCVIU2LPwDvk9LBDghvkGVB_CPjilnGNeHXqHDXB-y7biVWVmchYnwlu0BjnE0JG-5AgoJFnTUnTLgZ6RvcaWDj6BIJVVpBx2GcXbkWGhN807HkgaRvGTtIm77sc4BSO_h6EEoWYmY2z8Kg"/>
+</div>
+<div class="md:col-span-5 mt-12 md:mt-0 pl-0 md:pl-12">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4 block">02</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Commercial Design</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        Architectural strategies for the modern enterprise. We design commercial environments that reflect brand identity while fostering productivity and well-being. Our approach balances aesthetic restraint with functional adaptability, ensuring spaces remain relevant and inspiring for decades.
+                    </p>
+<a class="inline-flex items-center space-x-2 font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-surface-tint transition-colors" href="#">
+<span>Explore Commercial</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Service 3: Interior Styling -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-b border-outline/10">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 order-2 md:order-1 mt-12 md:mt-0 pr-0 md:pr-12">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4 block">03</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Interior Styling</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        The curation of space. Beyond the structural shell, we offer comprehensive interior styling services. We meticulously select furnishings, textures, and art pieces that complement the architectural intent, creating a cohesive narrative of understated elegance and tactile richness.
+                    </p>
+<a class="inline-flex items-center space-x-2 font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-surface-tint transition-colors" href="#">
+<span>Explore Interiors</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="md:col-span-7 order-1 md:order-2 h-[600px] w-full relative">
+<img alt="Minimalist interior details" class="w-full h-full object-cover filter grayscale-[20%]" data-alt="A close-up view of refined, minimalist interior styling within an architectural space. The composition focuses on the interplay of premium textures: smooth plaster walls, warm, matte-finished wood detailing, and a carefully placed, sculptural piece of modern furniture. The lighting is soft and ambient, casting gentle shadows that enhance the sense of depth and quiet luxury. The visual style is editorial, sophisticated, and deeply rooted in a high-end minimalist aesthetic." src="https://lh3.googleusercontent.com/aida/AP1WRLvq_PJdtz_J-ef3Mdpwi9Ws9LpTddVRdceb6I--EZ-mqhUjukfjzN-IiYdrbl_rZI_ugyW5Lsx-ESvOTg-PXM39zI_pBD-uBAfJFqVy7EQrVrVqPYNLE-EfpDMaS6pCpvWGZL3PvGm948O3wl7P1g3v9_kOIDt2GcCaKkmAuBEbNDUW_Esp5AdHlJXG_ISqUcYPB-fwJZ4cNDiGD4FY2HrRwt7CTxrLipVwmcaWnx7OQFKJbvQfmLbeQw"/>
+</div>
+</div>
+</section>
+<!-- Request a Quote / Booking -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="font-display-lg text-display-lg text-primary mb-6">Initiate a Project</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12">
+                    We accept a limited number of commissions annually to ensure meticulous attention to detail. Contact our studio to discuss your architectural vision and request a preliminary consultation.
+                </p>
+<form class="space-y-8 text-left max-w-xl mx-auto">
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-2">Name</label>
+<input class="input-minimal w-full font-body-md text-body-md pb-2 text-primary" placeholder="Enter your full name" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-2">Email Address</label>
+<input class="input-minimal w-full font-body-md text-body-md pb-2 text-primary" placeholder="Enter your email" type="email"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-2">Project Inquiry</label>
+<textarea class="input-minimal w-full font-body-md text-body-md pb-2 text-primary h-24 resize-none" placeholder="Briefly describe your project intent..."></textarea>
+</div>
+<div class="pt-8 text-center">
+<button class="bg-primary text-on-primary px-12 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-surface-tint transition-colors duration-300 w-full sm:w-auto" type="submit">
+                            Submit Inquiry
+                        </button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-primary w-full py-16 px-margin-desktop border-t border-outline/10 dark:border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-md text-headline-md text-primary dark:text-on-primary mb-4">
+                    Lumina Architecture
+                </div>
+<div class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
+                    © 2024 Lumina Architecture. Crafted for Excellence.
+                </div>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors duration-300 opacity-100 hover:opacity-70 transition-opacity" href="#">Instagram</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors duration-300 opacity-100 hover:opacity-70 transition-opacity" href="#">LinkedIn</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors duration-300 opacity-100 hover:opacity-70 transition-opacity" href="#">Journal</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-tertiary-fixed transition-colors duration-300 opacity-100 hover:opacity-70 transition-opacity" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

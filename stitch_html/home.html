@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Metrophobic&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#747878",
+                        "on-primary-fixed-variant": "#474746",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-highest": "#e4e2e2",
+                        "error": "#ba1a1a",
+                        "surface": "#fbf9f9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "inverse-primary": "#c8c6c5",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c7c6c4",
+                        "tertiary-fixed": "#ffddb6",
+                        "tertiary": "#000000",
+                        "outline-variant": "#c4c7c7",
+                        "secondary": "#5e5f5d",
+                        "tertiary-fixed-dim": "#e2c19b",
+                        "on-tertiary-fixed-variant": "#594325",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#444748",
+                        "primary": "#000000",
+                        "secondary-fixed": "#e3e2e0",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#626361",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-bright": "#fbf9f9",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-dim": "#dbdad9",
+                        "on-background": "#1b1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#e0e0dd",
+                        "surface-container": "#efeded",
+                        "tertiary-container": "#291801",
+                        "inverse-surface": "#303031",
+                        "surface-container-high": "#e9e8e7",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#291801",
+                        "on-primary-container": "#858383",
+                        "on-surface": "#1b1c1c",
+                        "on-tertiary-container": "#9b7f5d",
+                        "surface-variant": "#e4e2e2",
+                        "primary-container": "#1c1b1b",
+                        "background": "#fbf9f9",
+                        "on-secondary-fixed": "#1a1c1a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#464745"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "24px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "label-sm": ["Metrophobic"],
+                        "body-md": ["Metrophobic"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Metrophobic"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px currentColor;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline/10 transition-all duration-300" id="navbar">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md tracking-tighter text-primary" href="#">Lumina Architecture</a>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Portfolio</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Services</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Contact</a>
+<a class="ml-4 px-6 py-3 bg-primary text-on-primary font-label-sm text-label-sm hover:bg-on-surface transition-colors uppercase" href="#">Book Consultation</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-end pb-32 pt-32 px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Hero Image" class="w-full h-full object-cover" data-alt="A striking exterior photograph of a modern, minimalist luxury home at twilight. The architectural design features clean, sharp lines, expansive floor-to-ceiling glass windows, and smooth concrete planes that reflect a warm interior glow. The house is situated in a serene, meticulously landscaped environment. The lighting is moody yet inviting, emphasizing a high-end, sophisticated lifestyle and structural precision. The color palette revolves around cool grays, deep blacks, and the warm amber of artificial light." src="https://lh3.googleusercontent.com/aida/AP1WRLsOPZKsaaDdtprXvlInoDFFuBqBoXV_kc_XatJxw1GKFdVH9fGQPIq42_GDI2w1cex8QAjR9RZ7cPQyQLmWsnsSwfmEFWCThHZT0H-6zJUvyWSHbVZmriwd_V_hOkM7OQCqXKzLg2bKBKyUVSL1yQK5yN5GmO3Nr0QGo_WrZIBR6FiJ9IFVs6Bxqbald_6TcW_D5DNduwEMykhOG6geiMWgdOBqX2lHel92FT_zVlp59w-Vci7RhxCUZw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter text-on-primary">
+<div class="md:col-span-8 lg:col-span-6 flex flex-col justify-end">
+<h1 class="font-display-lg text-display-lg mb-6 leading-tight">Sculpting Light,<br/>Designing Life</h1>
+<p class="font-body-lg text-body-lg max-w-md mb-10 text-inverse-on-surface/90">We craft spaces that resonate with clarity, purpose, and enduring elegance. High-end modernism rooted in spatial harmony.</p>
+<div class="flex flex-wrap gap-4">
+<a class="px-8 py-4 bg-on-primary text-primary font-label-sm text-label-sm hover:bg-surface-variant transition-colors uppercase tracking-widest inline-flex items-center gap-2 group" href="#portfolio">
+                        View Portfolio
+                        <span class="material-symbols-outlined transform group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Philosophy Section -->
+<section class="py-32 md:py-48 px-margin-mobile md:px-margin-desktop bg-surface">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 md:col-start-2 mb-16 md:mb-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest block mb-6">Our Philosophy</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-8 leading-tight">Form follows feeling.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">At Lumina Architecture, we believe that true luxury lies in restraint. Our approach marries rigorous geometric discipline with a profound sensitivity to natural light and material truth.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10">We do not merely build structures; we orchestrate environments that elevate the human experience, creating sanctuaries of calm in a complex world.</p>
+<a class="inline-flex items-center gap-2 font-label-sm text-label-sm text-primary uppercase tracking-widest pb-1 border-b border-primary hover:text-outline hover:border-outline transition-colors" href="#">
+                    Read our story
+                </a>
+</div>
+<div class="md:col-span-5 md:col-start-8">
+<div class="aspect-[4/5] relative overflow-hidden group">
+<img alt="Philosophy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" data-alt="An interior shot of a serene, minimalist hallway bathed in dramatic natural light. Sharp shadows from a skylight cut across smooth, pale plaster walls and light oak flooring. The space is completely empty, focusing entirely on the play of light, shadow, and architectural geometry. The mood is tranquil, contemplative, and austere. The color palette consists of warm whites, soft beiges, and deep shadow grays." src="https://lh3.googleusercontent.com/aida/AP1WRLuwpltFQGWQFn8_mWukBVaIta_kNcB9-yH_znC2_gQnYy0b-Wk7cbTFxEMEOEhNsVq2B7wi1j2KUvCwV6XP-4b1nZAVMwS5TYcjJNHud3COhyW2On81sR7rXsvaOPsWvS1yRg29Lo0SGokcyw7wbkzRyYq0Un68BexxtgBCA8TIH1Wj73DjKkO0XS2Bz51khN0Jk1t9N1Zz_5AlEj0jQ_iOEXiWQiFWcIZ9LBqpMiTV1nJWFBlQmTUs"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects Grid -->
+<section class="py-32 bg-surface-container-lowest border-t border-outline/10" id="portfolio">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-16 flex justify-between items-end">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest block mb-4">Selected Works</span>
+<h2 class="font-headline-md text-headline-md text-primary">Featured Projects</h2>
+</div>
+<a class="hidden md:inline-flex items-center gap-2 font-label-sm text-label-sm text-primary uppercase tracking-widest pb-1 border-b border-outline hover:border-primary transition-colors" href="#">
+                View All
+            </a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Project 1 (Large) -->
+<a class="md:col-span-8 group block relative overflow-hidden h-[600px] mb-8 md:mb-0" href="#">
+<img alt="Villa A" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A striking modern villa exterior featuring a cantilevered concrete structure over a sleek infinity pool. Large glass sliding doors blur the line between indoor and outdoor living spaces. The setting is a lush, private hillside with mature trees. The lighting is a soft golden hour, highlighting the textures of the board-formed concrete and warm wood accents. The overall aesthetic is high-end residential, luxurious, and deeply integrated with nature." src="https://lh3.googleusercontent.com/aida/AP1WRLsBAxr2XGZw_cLeajDguOLsh3hMJo4oUA_noOumZ7_KT8KaEwzlhuq6cE2NdxJXqlMRp7FIZNPU6WGZqaxjZMZb-k5fcjgtL0zA-9TetLfPgToldGHRWSjIkN5qeVVZ-QGX1woW2W6mz8PbHCbg8AysXZqgTiWBhNSfldI3RfisoJDNgsdtolvoe8KmwAYKryRJTfmnan3CpGzAZBsZnouK8CgJEpyiYxGrW8L1aDhiMz5_MTffwcbjuQ"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
+<div class="absolute bottom-8 left-8 right-8 text-on-primary transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+<h3 class="font-headline-md text-headline-md mb-2">Villa Aether</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest">Residential / Malibu</p>
+</div>
+</a>
+<!-- Project 2 (Small) -->
+<a class="md:col-span-4 group block relative overflow-hidden h-[600px]" href="#">
+<img alt="Office Space" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A minimalist, high-end commercial interior space. A sculptural, curved staircase made of white steel and pale wood dominates a spacious, light-filled atrium. The walls are a pristine white, and the floor is a polished light grey concrete. Minimalist furnishings are scattered sparsely. The lighting is bright, diffuse natural daylight coming from an unseen skylight. The mood is corporate, sophisticated, and pristine." src="https://lh3.googleusercontent.com/aida/AP1WRLtvCICtq9pD7EykuRAuExh73elclGCKokiAJYilLiPFW_ZGccVaPoeeBhNtu4LKttVTCSsdbGIxFfnknbPGApLtWz6jV8DNakIVCZnr_TFPZFh0lWQqPCkmW-TErouwFtCIfwA1UxOpjvIDHu9NXAM24h9kOmpC9o0TeTsHSmbJhvkXP010k74VEupXwQVTqZigDtRcPAucV3A2C8c6Y5imN2eUnUQ8hAv2J6kyuwYe8mGkJze7u8KW"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
+<div class="absolute bottom-8 left-8 right-8 text-on-primary transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+<h3 class="font-headline-md text-headline-md mb-2">The Nexus</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest">Commercial / London</p>
+</div>
+</a>
+<!-- Project 3 (Small) -->
+<a class="md:col-span-5 group block relative overflow-hidden h-[600px] mt-8" href="#">
+<img alt="Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A close-up shot of architectural details in a luxury kitchen. The focus is on a massive, monolithic kitchen island made of deeply veined, dark grey marble. Behind it, minimalist floor-to-ceiling cabinetry in a matte charcoal finish. A thin, linear brass pendant light hangs above the island. The aesthetic is dark, moody, and impeccably refined. High contrast lighting highlights the rich textures of the marble and metal." src="https://lh3.googleusercontent.com/aida/AP1WRLtF4yhrSDWVq0gWAtWWSWfxQ39_RkRKU7E4b9snthDFsBbFLZvL3okVu1UQWFSQjovCkm7O1mxQ-HlaRTQZU4wUxwD6b3JVx3aImlx_vHD4fwIdkrXN0re29ODisxliMZSTKrA_xbVXhmopIgicl-UaJraxo3CPiSd7jLmk44mfbN0AqLnL8-ZZXRiFlqyd9gANvTqmffOWTbe-v7KqHwuSQ0_0H4MimDsl6jfTBdje_psMmpj0FEeZ"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
+<div class="absolute bottom-8 left-8 right-8 text-on-primary transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+<h3 class="font-headline-md text-headline-md mb-2">Obsidian House</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest">Interior / New York</p>
+</div>
+</a>
+<!-- Project 4 (Large) -->
+<a class="md:col-span-7 group block relative overflow-hidden h-[600px] mt-8" href="#">
+<img alt="Museum" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="An expansive view of a modern museum's exterior facade. The building features an undulating, organic form clad in shimmering metallic panels that reflect the sky. A vast, empty concrete plaza leads up to the entrance. The photograph is taken on a clear, bright day, emphasizing the monumental scale and futuristic design of the structure against a stark blue sky. The aesthetic is avant-garde, public architecture, and visually arresting." src="https://lh3.googleusercontent.com/aida/AP1WRLt40PqzZZb7D8Mq15tbFxmplqI05vFqMyjU6rQG0KYc9sjfgLbFFWFVk7L0pJh_vaIdNG9eCGkehgz-O0TYH8mRUtcTGLyAbkTIf8TBUqCHH5r_0Z8fBgziAz6Ok-FOzGo2v5rE64qsuT9tYSoKvj-m-LMDbfyspXcOluHI1CkuDyYHuV3HIJyAP_WT0Mio9kToKaV-kCK-z2nMxbZYI4g_54jUagGcqhWIEr7EOnihonX0oj6zUv8F"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
+<div class="absolute bottom-8 left-8 right-8 text-on-primary transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+<h3 class="font-headline-md text-headline-md mb-2">Lumina Pavilion</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest">Cultural / Tokyo</p>
+</div>
+</a>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-surface border-t border-outline/10">
+<div class="max-w-container-max mx-auto text-center max-w-4xl">
+<span class="material-symbols-outlined text-4xl text-outline mb-8" data-icon="format_quote">format_quote</span>
+<p class="font-headline-md text-headline-md text-primary mb-12 italic">"Lumina Architecture possesses an extraordinary ability to translate abstract visions into tangible, breathtaking spaces. Their rigorous attention to detail and unwavering commitment to quality resulted in a home that exceeds all our expectations."</p>
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Elena Rostova</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-1">Private Client, Villa Aether</div>
+</div>
+</section>
+<!-- Contact CTA -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-primary text-on-primary">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-8">
+<h2 class="font-display-lg text-display-lg mb-6">Ready to realize your vision?</h2>
+<p class="font-body-lg text-body-lg text-on-primary/70 mb-0">Contact us to discuss your upcoming residential or commercial project.</p>
+</div>
+<div class="md:col-span-4 flex md:justify-end mt-8 md:mt-0">
+<a class="px-8 py-4 border border-on-primary text-on-primary font-label-sm text-label-sm hover:bg-on-primary hover:text-primary transition-colors uppercase tracking-widest inline-flex items-center gap-2 group" href="#">
+                    Get in Touch
+                    <span class="material-symbols-outlined transform group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-t border-outline/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<a class="font-headline-md text-headline-md text-primary tracking-tighter block mb-6" href="#">Lumina Architecture</a>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Crafting spatial experiences through rigorous geometry and natural light.</p>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-2">Connect</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Journal</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-2">Legal</span>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Privacy Policy</a>
+<p class="font-label-sm text-label-sm text-outline mt-8 pt-4 border-t border-outline/10">
+                    © 2024 Lumina Architecture. Crafted for Excellence.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple script to add background to navbar on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('bg-surface/90', 'bg-surface/100');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.replace('bg-surface/100', 'bg-surface/90');
+            }
+        });
+    </script>
+</body></html>

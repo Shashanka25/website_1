@@ -1,0 +1,87 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: rgba(251, 249, 249, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(116, 120, 120, 0.1);
+  transition: all 0.3s ease;
+}
+
+.scrolled {
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 5rem;
+  padding: 0 var(--margin-mobile);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--margin-desktop);
+  }
+}
+
+.logo {
+  color: var(--primary);
+  letter-spacing: -0.05em;
+}
+
+.navLinks {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .navLinks {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+}
+
+.link {
+  color: var(--on-surface-variant);
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  color: var(--primary);
+}
+
+.ctaButton {
+  margin-left: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  transition: background-color 0.3s ease;
+}
+
+.ctaButton:hover {
+  background-color: var(--on-surface);
+}
+
+.mobileMenuBtn {
+  display: block;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .mobileMenuBtn {
+    display: none;
+  }
+}
+
+.menuIcon {
+  font-size: 1.875rem;
+}
