@@ -195,6 +195,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 82% center;
   transition: transform 1s cubic-bezier(0, 0, 0.2, 1);
 }
 
@@ -275,20 +276,15 @@
   display: block;
   position: relative;
   overflow: hidden;
-  height: 600px;
-  margin-bottom: 2rem;
+  height: clamp(380px, 110vw, 600px);
 }
 
 @media (min-width: 768px) {
-  .projItem {
-    margin-bottom: 0;
-  }
+  .proj1 { grid-column: span 8; }
+  .proj2 { grid-column: span 4; }
+  .proj3 { grid-column: span 5; margin-top: 2rem; }
+  .proj4 { grid-column: span 7; margin-top: 2rem; }
 }
-
-.proj1 { grid-column: span 8; }
-.proj2 { grid-column: span 4; }
-.proj3 { grid-column: span 5; margin-top: 2rem; }
-.proj4 { grid-column: span 7; margin-top: 2rem; }
 
 .projImg {
   width: 100%;
@@ -326,6 +322,18 @@
 .projItem:hover .projText {
   transform: translateY(0);
   opacity: 1;
+}
+
+/* Touch screens cannot hover, so the names are always visible there. */
+@media (hover: none) {
+  .projOverlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 60%);
+  }
+
+  .projText {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .projTitle {

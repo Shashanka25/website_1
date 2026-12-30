@@ -39,6 +39,45 @@
   display: none;
 }
 
+@media (max-width: 767px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .navLinksOpen {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 5rem);
+    padding: 1rem var(--margin-mobile) 3rem;
+    background-color: var(--surface);
+    overflow-y: auto;
+    animation: open 0.35s ease;
+  }
+
+  .navLinksOpen .link {
+    padding: 1.5rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(116, 120, 120, 0.2);
+  }
+
+  .navLinksOpen .ctaButton {
+    margin: 2rem 0 0;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
 @media (min-width: 768px) {
   .navLinks {
     display: flex;
@@ -73,6 +112,8 @@
   color: var(--primary);
   background: none;
   border: none;
+  padding: 0.5rem;
+  margin-right: -0.5rem;
   cursor: pointer;
 }
 

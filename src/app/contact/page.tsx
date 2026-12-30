@@ -1,9 +1,11 @@
 import Image from 'next/image';
+import InquiryForm from '@/components/InquiryForm';
+import { photo } from '@/lib/photos';
 import styles from './page.module.css';
 
 export default function Contact() {
   return (
-    <main className={styles.contact}>
+    <div className={styles.contact}>
       {/* Header */}
       <header className={styles.header}>
         <h1 className={`${styles.headerTitle} display-lg`}>Get in Touch</h1>
@@ -16,24 +18,24 @@ export default function Contact() {
       <div className={styles.grid}>
         {/* Form Section */}
         <section className={styles.formSection}>
-          <form className={styles.form}>
+          <InquiryForm className={styles.form}>
             <div className={styles.formRow}>
               {/* Input Group: Name */}
               <div className={styles.inputGroup}>
                 <label className={`${styles.label} label-sm`} htmlFor="name">Name</label>
-                <input className={`${styles.inputMinimal} body-md`} id="name" name="name" placeholder="Jane Doe" type="text" />
+                <input className={`${styles.inputMinimal} body-md`} id="name" name="name" autoComplete="name" required placeholder="Jane Doe" type="text" />
               </div>
               {/* Input Group: Email */}
               <div className={styles.inputGroup}>
                 <label className={`${styles.label} label-sm`} htmlFor="email">Email</label>
-                <input className={`${styles.inputMinimal} body-md`} id="email" name="email" placeholder="jane@example.com" type="email" />
+                <input className={`${styles.inputMinimal} body-md`} id="email" name="email" autoComplete="email" required placeholder="jane@example.com" type="email" />
               </div>
             </div>
 
             {/* Input Group: Project Type */}
             <div className={styles.inputGroup}>
               <label className={`${styles.label} label-sm`} htmlFor="project-type">Project Type</label>
-              <select className={`${styles.inputMinimal} ${styles.selectMinimal} body-md`} id="project-type" name="project-type" defaultValue="">
+              <select className={`${styles.inputMinimal} ${styles.selectMinimal} body-md`} id="project-type" name="project-type" required defaultValue="">
                 <option disabled value="">Select an option</option>
                 <option value="residential">Residential</option>
                 <option value="commercial">Commercial</option>
@@ -41,14 +43,14 @@ export default function Contact() {
                 <option value="other">Other Inquiry</option>
               </select>
               <div className={styles.selectIcon}>
-                <span className="material-symbols-outlined">expand_more</span>
+                <span className="material-symbols-outlined" aria-hidden="true">expand_more</span>
               </div>
             </div>
 
             {/* Input Group: Message */}
             <div className={styles.inputGroup}>
               <label className={`${styles.label} label-sm`} htmlFor="message">Message</label>
-              <textarea className={`${styles.inputMinimal} ${styles.textareaMinimal} body-md`} id="message" name="message" placeholder="Tell us about your vision..." rows={4}></textarea>
+              <textarea className={`${styles.inputMinimal} ${styles.textareaMinimal} body-md`} id="message" name="message" required placeholder="Tell us about your vision..." rows={4}></textarea>
             </div>
 
             {/* Submit Button */}
@@ -57,7 +59,7 @@ export default function Contact() {
                 Submit Inquiry
               </button>
             </div>
-          </form>
+          </InquiryForm>
         </section>
 
         {/* Info & Map Section */}
@@ -90,18 +92,19 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Map Graphic */}
+          {/* City photo */}
           <div className={`${styles.mapWrapper} ${styles.ghostBorder}`}>
             <Image 
-              src="https://lh3.googleusercontent.com/aida/AP1WRLsFhRHQuuwC7C5Y-ZqmRa2ZklPsKatfoo4RNOZPypyQuRW_VKwUM0b7BwJQJm_z5ck6oW95Wjs3I1RoIK4OK_5fPQFsw-ZxSvjstUKMGQ7EVpGHGuHxJyBgUvk_IFC_MJwVMPLdwykjJJXaKPh6D3DM4nHiB63BE7tlZE1fMC6Xmbbd2OGT2o6z4wQBvNsHcRFLcnQRu0WAFyFIXA50Le02kDnFHdEhAz6baCLQjUywFMfU9RIzwXk7UA"
-              alt="Map"
+              src={photo('1534430480872-3498386e7856')}
+              alt="The New York skyline"
               fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className={styles.mapImg}
             />
             <div className={styles.mapOverlay}></div>
           </div>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

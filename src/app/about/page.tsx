@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { photo } from '@/lib/photos';
 import styles from './page.module.css';
 
 export default function About() {
@@ -19,13 +20,13 @@ export default function About() {
       {/* Vision & Mission */}
       <section className={styles.vision}>
         <div className={styles.visionGrid}>
-          <div className={styles.visionBox}>
+          <div className={`${styles.visionBox} reveal`}>
             <h2 className={`${styles.visionTag} label-sm`}>Our Vision</h2>
             <p className={`${styles.visionText} headline-md`}>
               To redefine modern living through an unwavering commitment to high-end minimalism, creating spaces that act as a gallery for the lives lived within them.
             </p>
           </div>
-          <div className={styles.visionBox}>
+          <div className={`${styles.visionBox} reveal`}>
             <h2 className={`${styles.visionTag} label-sm`}>Our Mission</h2>
             <p className={`${styles.missionText} body-md`}>
               We collaborate intimately with high-net-worth clients and visionary developers to translate complex programmatic needs into rigorous, grid-based logic. Our mission is to deliver architectural excellence that balances technical precision with profound aesthetic restraint, ensuring every project is a testament to quality and longevity.
@@ -36,11 +37,12 @@ export default function About() {
 
       {/* Image Break */}
       <section className={styles.imageBreak}>
-        <div className={styles.imgBreakContainer}>
+        <div className={`${styles.imgBreakContainer} parallax`}>
           <Image 
-            src="https://lh3.googleusercontent.com/aida/AP1WRLt0mOejbVijWWFqNEDL29u6SKnKESyUfD1cWZZ8V3rrHHxq6eDWIGSnbcJea8mS2NMBq0UkNPCg2KcF721uE4odfNrB5K31pHLqggKb9azUvKecv3sKn-I5P7sWDaIpzC0c_UijSkvH01b4mNRFZywSHxFABVu-E0Sgu7ZuIKFTCV1cR4U4__SLrbjjx_lnNcgo3hIV8x5grvwoV6suoljTD6dga4-egN-ouqSy0j5bD7p87-AlhsqPVQ"
-            alt="Studio Interior"
+            src={photo('1497366811353-6870744d04b2')}
+            alt="The studio"
             fill
+            sizes="100vw"
             className={styles.imgBreakImg}
           />
         </div>
@@ -50,14 +52,9 @@ export default function About() {
       <section className={styles.team}>
         <h2 className={`${styles.teamHeader} headline-lg`}>The Team</h2>
         <div className={styles.teamGrid}>
-          <div className={styles.teamMember1}>
+          <div className={`${styles.teamMember1} reveal`}>
             <div className={styles.teamImgContainer}>
-              <Image 
-                src="https://lh3.googleusercontent.com/aida/AP1WRLsPYjutGG0v1CoyX7Dz5AB1gj3nOlFLZ6DimupQd4AVwoS1B3-OnXz-M49Ojm9IAaol-YVGxItd6c7V95v1GxTr1IHTNFZcsTYWGDfepVfPEfpAEpmIAi_RTcZOmlBnplLm5OionrDeazBjnhVyJHNB_UD3qvi496OwXUvevo7selGSptDQSN3Taa_cs8wQsoREVayV3MWSuq5v10Ze9Row00HRa-pbhHtZu84Hrzos30SfHfA-AoZYrQ"
-                alt="Principal Architect"
-                fill
-                className={styles.teamImg}
-              />
+              <span className={styles.teamInitials} aria-hidden="true">EV</span>
             </div>
             <h3 className={`${styles.teamName} headline-md`}>Eleanor Vance</h3>
             <span className={`${styles.teamRole} label-sm`}>Principal Architect</span>
@@ -65,19 +62,14 @@ export default function About() {
               With over two decades of experience designing high-end residential and commercial spaces, Eleanor brings a rigorous analytical approach to every project. Her philosophy centers on the integration of form and environment.
             </p>
           </div>
-          <div className={styles.teamMember2}>
+          <div className={`${styles.teamMember2} reveal`}>
             <div className={styles.teamImgContainer}>
-              <Image 
-                src="https://lh3.googleusercontent.com/aida/AP1WRLsRj1qCdd7S4GVkwRCPFRTq2s_ojJ7Vfp2cbz_uLgD3PIf1GNif0juMnFWP3cnBjOk9ebfIfRmrlje4bBqDXpFAx5E9rqhtueuBlv7T42VHvwkRzNBADi_Z72oZDaWSiTkS86z9BQoHLc-U4dLkO8sZ5L-FsrJFBIKI95X8oN3FHblmCNUw71NvWaoCxvOvStk2iFpnyP-HX0UYgepP3sjsU1GZoh8vxqB2l158oaQzJ3XZVKAah3LaZA"
-                alt="Lead Designer"
-                fill
-                className={styles.teamImg}
-              />
+              <span className={styles.teamInitials} aria-hidden="true">JT</span>
             </div>
             <h3 className={`${styles.teamName} headline-md`}>Julian Thorne</h3>
             <span className={`${styles.teamRole} label-sm`}>Lead Designer</span>
             <p className={`${styles.teamDesc} body-md`}>
-              Julian is the creative force behind Lumina's signature aesthetic. His keen eye for detail and mastery of spatial proportion ensures that every interior environment feels intuitively balanced and effortlessly luxurious.
+              Julian is the creative force behind Lumina&rsquo;s signature aesthetic. His keen eye for detail and mastery of spatial proportion ensures that every interior environment feels intuitively balanced and effortlessly luxurious.
             </p>
           </div>
         </div>
@@ -92,7 +84,7 @@ export default function About() {
             
             <div className={styles.processStep}>
               <div className={styles.processDot}></div>
-              <div className={styles.processContent}>
+              <div className={`${styles.processContent} reveal`}>
                 <span className={`${styles.processTag} label-sm`}>PHASE 01</span>
                 <h3 className={`${styles.processStepTitle} headline-md`}>Consultation</h3>
                 <p className={`${styles.processStepDesc} body-md`}>
@@ -103,7 +95,7 @@ export default function About() {
 
             <div className={styles.processStep}>
               <div className={`${styles.processDot} ${styles.processDotEmpty}`}></div>
-              <div className={styles.processContent}>
+              <div className={`${styles.processContent} reveal`}>
                 <span className={`${styles.processTag} label-sm`}>PHASE 02</span>
                 <h3 className={`${styles.processStepTitle} headline-md`}>Concept</h3>
                 <p className={`${styles.processStepDesc} body-md`}>
@@ -114,7 +106,7 @@ export default function About() {
 
             <div className={styles.processStep}>
               <div className={`${styles.processDot} ${styles.processDotEmpty}`}></div>
-              <div className={styles.processContent}>
+              <div className={`${styles.processContent} reveal`}>
                 <span className={`${styles.processTag} label-sm`}>PHASE 03</span>
                 <h3 className={`${styles.processStepTitle} headline-md`}>Construction</h3>
                 <p className={`${styles.processStepDesc} body-md`}>

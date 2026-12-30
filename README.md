@@ -50,7 +50,13 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 - `/src/app`: Contains the routing and pages for the application (Next.js App Router).
 - `/src/components`: Reusable UI components like `Navbar` and `Footer`.
+- `/src/lib`: The project list and the photo helper.
 - `/stitch_html`: Raw HTML mockups/templates for reference.
+
+## Notes
+
+- Lumina is a fictional studio. The contact forms check what is typed but do not send or store it.
+- Photos come from [Unsplash](https://unsplash.com/license).
 
 ## Learn More
 

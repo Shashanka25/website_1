@@ -1,13 +1,13 @@
 /* Hero */
 .hero {
-  padding: 6rem var(--margin-mobile) 0;
+  padding: 8rem var(--margin-mobile) 3rem;
   max-width: var(--container-max);
   margin: 0 auto;
   width: 100%;
 }
 @media (min-width: 768px) {
   .hero {
-    padding: 8rem var(--margin-desktop) 0;
+    padding: 12rem var(--margin-desktop) 4rem;
   }
 }
 
@@ -48,11 +48,9 @@
 }
 
 .filterBtn {
-  background: none;
-  border: none;
+  border-bottom: 1px solid transparent;
   color: var(--on-surface-variant);
-  padding-bottom: 0.25rem;
-  cursor: pointer;
+  padding: 0.5rem 0;
   transition: color 0.3s;
 }
 .filterBtn:hover {
@@ -89,7 +87,6 @@
 }
 
 .projectCard {
-  cursor: pointer;
   margin-bottom: 3rem;
 }
 @media (min-width: 768px) {
@@ -119,7 +116,6 @@
 
 .projectCard3 {
   grid-column: span 1;
-  margin-top: 3rem;
 }
 @media (min-width: 768px) {
   .projectCard3 {
@@ -130,7 +126,6 @@
 
 .projectCard4 {
   grid-column: span 1;
-  margin-top: 3rem;
 }
 @media (min-width: 768px) {
   .projectCard4 {
@@ -147,10 +142,13 @@
   background-color: var(--surface-variant);
 }
 
-.img1 { height: 600px; }
-.img2 { height: 400px; }
-.img3 { height: 500px; }
-.img4 { height: 650px; }
+.img1, .img2, .img3, .img4 { height: 400px; }
+@media (min-width: 768px) {
+  .img1 { height: 600px; }
+  .img2 { height: 400px; }
+  .img3 { height: 500px; }
+  .img4 { height: 650px; }
+}
 
 .projectImg {
   width: 100%;

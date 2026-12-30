@@ -1,8 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { categories, projects } from '@/lib/projects';
 import styles from './page.module.css';
 
-export default function Portfolio() {
+const cards = [styles.projectCard1, styles.projectCard2, styles.projectCard3, styles.projectCard4];
+const heights = [styles.img1, styles.img2, styles.img3, styles.img4];
+
+type Props = {
+  searchParams: Promise<{ category?: string | string[] }>;
+};
+
+export default async function Portfolio({ searchParams }: Props) {
+  const { category } = await searchParams;
+  const active = categories.find((name) => name.toLowerCase() === category);
+  const shown = active ? projects.filter((project) => project.category === active) : projects;
+
   return (
     <>
       {/* Hero Section */}
@@ -16,95 +28,56 @@ export default function Portfolio() {
       </section>
 
       {/* Filter Bar */}
-      <section className={styles.filterBar}>
+      <nav className={styles.filterBar} aria-label="Filter projects">
         <div className={styles.filterList}>
-          <button className={`${styles.filterBtn} ${styles.filterBtnActive} label-sm uppercase tracking-widest`}>All</button>
-          <button className={`${styles.filterBtn} label-sm uppercase tracking-widest`}>Residential</button>
-          <button className={`${styles.filterBtn} label-sm uppercase tracking-widest`}>Commercial</button>
-          <button className={`${styles.filterBtn} label-sm uppercase tracking-widest`}>Interior</button>
-          <button className={`${styles.filterBtn} label-sm uppercase tracking-widest`}>Cultural</button>
+          {['All', ...categories].map((name) => {
+            const current = name === (active ?? 'All');
+            return (
+              <Link
+                key={name}
+                href={name === 'All' ? '/portfolio' : `/portfolio?category=${name.toLowerCase()}`}
+                scroll={false}
+                aria-current={current ? 'true' : undefined}
+                className={`${styles.filterBtn} ${current ? styles.filterBtnActive : ''} label-sm`}
+              >
+                {name}
+              </Link>
+            );
+          })}
         </div>
-      </section>
+      </nav>
 
       {/* Project Grid */}
       <section className={styles.projects}>
         <div className={styles.projectGrid}>
-          
-          {/* Project 1 */}
-          <div className={`${styles.projectCard} ${styles.projectCard1}`}>
-            <div className={`${styles.imageContainer} ${styles.img1}`}>
-              <Image 
-                src="https://lh3.googleusercontent.com/aida/AP1WRLuFqw_TEUb1AyVDsGMRplwWXHtK7G25rSKyCHHKAmUJRyASwBP27XITZ1qcLlHWuGrx3UrfFLMhjBW0IId4QG7bgRQqFdm77vj9jZ1dgPEPGNMsK2piDSltANFaXEAbWfvUcUJn-JLgqh8jY6ku0rkLGxktvKgcprEfp0NvV7q3OqqqsZKfMUGgkw3f_-eCQdhCxr3Hc6yhPt8mJS-OrepqmI8sJNQKaPLanYwIajNuzQy5K6jw7NP4XQ"
-                alt="Modern Minimalist House Exterior"
-                fill
-                className={styles.projectImg}
-              />
-            </div>
-            <div>
-              <h2 className={`${styles.projectTitle} headline-md`}>The Glass Pavilion</h2>
-              <p className={`${styles.projectCategory} label-sm uppercase tracking-widest`}>Residential — 2023</p>
-            </div>
-          </div>
-
-          {/* Project 2 */}
-          <div className={`${styles.projectCard} ${styles.projectCard2}`}>
-            <div className={`${styles.imageContainer} ${styles.img2}`}>
-              <Image 
-                src="https://lh3.googleusercontent.com/aida/AP1WRLu95n4qcpJvt5a8lIT-Xw9uTmT0WfXMVE2viAL2GCxCdGMi2mWHOm27mNB37GFSy_PlSqruc28dSFETDI3Rhrh3LCI3AVF7luLXIkCL0UVnJMcD8nE9Tr2SLLZB1vgyMoXBn_BFHMzz1LDw7JJD8S3GM4jSN0YH-qaj9Qn5QsQSPkrr4AWpGKxy-hnJB9ue7bBvfChwxyTv0SUbCVzZm7IewyO8trwk7jIHraI9J1eZboHJnq9bVexTOQ"
-                alt="Minimalist Office Interior"
-                fill
-                className={styles.projectImg}
-              />
-            </div>
-            <div>
-              <h2 className={`${styles.projectTitle} headline-md`}>Aura Headquarters</h2>
-              <p className={`${styles.projectCategory} label-sm uppercase tracking-widest`}>Commercial — 2022</p>
-            </div>
-          </div>
-
-          {/* Project 3 */}
-          <div className={`${styles.projectCard} ${styles.projectCard3}`}>
-            <div className={`${styles.imageContainer} ${styles.img3}`}>
-              <Image 
-                src="https://lh3.googleusercontent.com/aida/AP1WRLuS1c1zIFsL1OHHDR-yGkzVIUMzYY86vlYz0HLRUPLSPNAMGTsqx5OnFQHp2ba1gAffuSWNTq5KWQfT-MOdQ41t0gVnYt6Q0xfPTHVZIfUodXlhBpLg1DUvENWo_zWNe_Zu0e7qLxNKj_NpFExuCo4V9XEJjQUeg_ZYMv0uGUOItev4v12H74aPJn76V5HDN1-os3IsMvAfyQ0wSRUKCDIbVqjPvE75Rgp3l262b8tsGn4bpPeK8nQ9Hw"
-                alt="Modern Museum Interior"
-                fill
-                className={styles.projectImg}
-              />
-            </div>
-            <div>
-              <h2 className={`${styles.projectTitle} headline-md`}>Apex Museum of Arts</h2>
-              <p className={`${styles.projectCategory} label-sm uppercase tracking-widest`}>Cultural — 2024</p>
-            </div>
-          </div>
-
-          {/* Project 4 */}
-          <div className={`${styles.projectCard} ${styles.projectCard4}`}>
-            <div className={`${styles.imageContainer} ${styles.img4}`}>
-              <Image 
-                src="https://lh3.googleusercontent.com/aida/AP1WRLuZBXRqD_BKrfotqJgfstBzqwEsu54_HfR-dliS3XdCMHPNPZYrA2U3LIdIZ87sUX5q2p_X1nUfxSVNq-XygJgq6Sx0_UILno5Vt5291X5RVA8zdqd4PzyQcoo1r_kpG4n-8T9lq66sxGJMNEwiWPATlGQYTBXikZre4slQcam3lrY7wGXoMrmUTAToPpFUNiUJcZN7VxiqxTOb980PAu7T59-100AgeeX4HTrpHgduH5wLdIqjsyPbTw"
-                alt="Minimalist Kitchen Interior"
-                fill
-                className={styles.projectImg}
-              />
-            </div>
-            <div>
-              <h2 className={`${styles.projectTitle} headline-md`}>Residence 04</h2>
-              <p className={`${styles.projectCategory} label-sm uppercase tracking-widest`}>Interior — 2021</p>
-            </div>
-          </div>
-
+          {shown.map((project, i) => (
+            <article key={project.title} className={`${styles.projectCard} ${cards[i % 4]}`}>
+              <div className={`${styles.imageContainer} ${heights[i % 4]} parallax`}>
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(min-width: 768px) 66vw, 100vw"
+                  className={styles.projectImg}
+                />
+              </div>
+              <h2 className={`${styles.projectTitle} headline-md`}>{project.title}</h2>
+              <p className={`${styles.projectCategory} label-sm`}>
+                {project.category} — {project.detail}
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
       {/* Call to Action */}
       <section className={styles.cta}>
-        <div className={styles.ctaContainer}>
+        <div className={`${styles.ctaContainer} reveal`}>
           <h2 className={`${styles.ctaTitle} display-lg`}>Ready to realize your vision?</h2>
           <p className={`${styles.ctaDesc} body-lg`}>
             Let us shape the future of your space with unparalleled precision and design integrity.
           </p>
-          <Link href="#" className={`${styles.ctaBtn} label-sm uppercase tracking-widest`}>
+          <Link href="/contact" className={`${styles.ctaBtn} label-sm uppercase tracking-widest`}>
             Contact The Studio
           </Link>
         </div>
